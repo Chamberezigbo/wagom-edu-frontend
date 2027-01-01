@@ -1,0 +1,32 @@
+export interface LecturerProfile {
+  id: string;
+  name: string;
+  title: string | null;
+  email: string;
+}
+export interface OfferingSummary {
+  id: string;
+  course: { id: string; code: string; title: string; creditUnits: number };
+  semester: { id: string; name: string; current: boolean; session: { id: string; name: string } };
+  _count: { materials: number; weeks: number };
+}
+export interface Week {
+  number: number;
+  topic: string;
+  details: string | null;
+}
+export interface Material {
+  id: string;
+  title: string;
+  url: string;
+  kind: string;
+  weekNumber: number | null;
+}
+export interface OfferingDetail {
+  id: string;
+  overview: string | null;
+  course: { code: string; title: string; description: string | null; creditUnits: number; prerequisites: { code: string; title: string }[] };
+  semester: { id: string; name: string; current: boolean; session: { name: string } };
+  weeks: Week[];
+  materials: Material[];
+}

@@ -12,6 +12,10 @@ const RoleBasedOutlet = () => {
     return <Outlet context={{ role: "student" }} />;
   }
 
+  if (user.role === "lecturer") {
+    return <Outlet context={{ role: "lecturer" }} />;
+  }
+
   // Admin home page
   if (user.role === "admin") {
     return <Outlet context={{ role: "admin" }} />;

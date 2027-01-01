@@ -1,3 +1,7 @@
+import RoleGuard from "../general/dashboard_layout/role_guard";
+import LecturerLogin from "../portals/lecturer_portal/components/lecturer_login";
+import MyCoursesView from "../portals/lecturer_portal/view/my_courses.view";
+import CourseEditorView from "../portals/lecturer_portal/view/course_editor.view";
 import AcademicsView from "../portals/admin_portal/modules/academics/view/academics.view";
 import ContentView from "../portals/admin_portal/modules/content/view/content.view";
 import SectionEditor from "../portals/admin_portal/modules/content/components/section_editor";
@@ -61,6 +65,12 @@ export default function appRouter(): RouteObject[] {
     {
       path: "/student/portal/reset-password",
       element: <StudentResetPassword />,
+    },
+
+    // Lecturer login
+    {
+      path: "/lecturer/portal",
+      element: <LecturerLogin />,
     },
 
     // Admin Auth Routes
@@ -154,8 +164,15 @@ export default function appRouter(): RouteObject[] {
               element: <AdminDashboardView />,
             },
             {
-              path: "academics",
-              element: <AcademicsView />,
+              element: <RoleGuard roles={["admin"]} />,
+              children: [{ path: "academics", element: <AcademicsView /> }],
+            },
+            {
+              element: <RoleGuard roles={["lecturer"]} />,
+              children: [
+                { path: "my-courses", element: <MyCoursesView /> },
+                { path: "my-courses/:id", element: <CourseEditorView /> },
+              ],
             },
             {
               path: "content",
