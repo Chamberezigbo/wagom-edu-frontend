@@ -1,5 +1,6 @@
 import { configureStore } from "@reduxjs/toolkit";
 import authReducer from "../auth/slice/auth.slice";
+import { cmsApi } from "../cms/api/cms.api";
 import { authApi } from "../auth/admin_auth/api/authApi";
 import { newsApi } from "../portals/admin_portal/modules/news/api/news.api";
 import { eventApi } from "../portals/admin_portal/modules/events/api/event.api";
@@ -12,6 +13,7 @@ export const store = configureStore({
   reducer: {
     auth: authReducer,
     [authApi.reducerPath]: authApi.reducer,
+    [cmsApi.reducerPath]: cmsApi.reducer,
     [newsApi.reducerPath]: newsApi.reducer,
     [eventApi.reducerPath]: eventApi.reducer,
     [testimoniesApi.reducerPath]: testimoniesApi.reducer,
@@ -22,6 +24,7 @@ export const store = configureStore({
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware()
       .concat(authApi.middleware)
+      .concat(cmsApi.middleware)
       .concat(newsApi.middleware)
       .concat(eventApi.middleware)
       .concat(testimoniesApi.middleware)

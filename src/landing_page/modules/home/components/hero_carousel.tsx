@@ -1,54 +1,25 @@
 import { useState, useEffect } from "react";
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
-import HeroImage1 from "../../../../assets/images/featured-img-1.jpg";
-import HeroImage2 from "../../../../assets/images/featured-img-3.jpg";
-import HeroImage3 from "../../../../assets/images/featured-img-2.jpg";
 import { useNavigate } from "react-router-dom";
+import type { HeroContent } from "../../../../cms/types";
+import { scrollToHash } from "../../../../cms/nav";
+import { getMediaUrl } from "../../../../utils/media";
 
-const slides = [
-  {
-    id: 1,
-    image: HeroImage1,
-    title1: "Train.",
-    title2: "Serve.",
-    title3: "Lead.",
-    subtitle: "Serve the Church",
-    description: "train and raise end-time diplomats",
-  },
-  {
-    id: 2,
-    image: HeroImage2,
-    title1: "Train.",
-    title2: "Serve.",
-    title3: "Lead.",
-    subtitle: "Serve the Church",
-    description: "train and raise end-time diplomats",
-  },
-  {
-    id: 3,
-    image: HeroImage3,
-    title1: "Train.",
-    title2: "Serve.",
-    title3: "Lead.",
-    subtitle: "Serve the Church",
-    description: "train and raise end-time diplomats",
-  },
-];
-
-export default function HeroCarousel() {
+export default function HeroCarousel({ content }: { content: HeroContent }) {
   const navigate = useNavigate();
+  const slides = content.slides ?? [];
   const [isPlaying, setIsPlaying] = useState(true);
   const [currentSlide, setCurrentSlide] = useState(0);
 
   useEffect(() => {
-    if (!isPlaying) return;
+    if (!isPlaying || slides.length === 0) return;
 
     const interval = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % slides.length);
     }, 4000);
 
     return () => clearInterval(interval);
-  }, [isPlaying]);
+  }, [isPlaying, slides.length]);
 
   const prevSlide = () => {
     setCurrentSlide((prev) => (prev === 0 ? slides.length - 1 : prev - 1));
@@ -58,30 +29,25 @@ export default function HeroCarousel() {
     setCurrentSlide((prev) => (prev + 1) % slides.length);
   };
 
-  const handleScrollNavigation = (path: string) => {
+  const goTo = (path: string) => {
+    if (!path) return;
+    if (/^(https?:)?\/\//.test(path)) {
+      window.open(path, "_blank", "noopener,noreferrer");
+      return;
+    }
     const [route, hash] = path.split("#");
-
     navigate(route);
-
-    setTimeout(() => {
-      if (hash) {
-        const section = document.getElementById(hash);
-        if (!section) return;
-
-        const yOffset = -160;
-        const y =
-          section.getBoundingClientRect().top + window.pageYOffset + yOffset;
-
-        window.scrollTo({ top: y, behavior: "smooth" });
-      }
-    }, 300);
+    scrollToHash(hash);
   };
+
+  const slide = slides[currentSlide] ?? slides[0];
+  if (!slide) return null;
 
   return (
     <div className="relative w-full h-screen md:h-[85vh] lg:h-[95vh] xl:h-screen overflow-hidden">
       {/* IMAGE */}
       <img
-        src={slides[currentSlide].image}
+        src={getMediaUrl(slide.image)}
         alt="hero"
         className="w-full h-full object-cover object-center"
       />
@@ -135,35 +101,37 @@ export default function HeroCarousel() {
       {/* TEXT CONTENT */}
       <div className="absolute top-1/2 left-4 md:left-10 lg:left-20 -translate-y-1/2 text-white space-y-3 md:space-y-6 max-w-[90%] sm:max-w-[70%] lg:max-w-[45%]">
         <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-tight">
-          {slides[currentSlide].title1}{" "}
-          <span className="inline-block">{slides[currentSlide].title2}</span>{" "}
-          <span className="inline-block">{slides[currentSlide].title3}</span>
+          {slide.title1}{" "}
+          <span className="inline-block">{slide.title2}</span>{" "}
+          <span className="inline-block">{slide.title3}</span>
         </h1>
 
         <h2 className="text-xl sm:text-3xl md:text-4xl lg:text-5xl font-semibold text-[#D4A34A]">
-          {slides[currentSlide].subtitle}
+          {slide.subtitle}
         </h2>
 
         <p className="text-sm sm:text-lg md:text-xl opacity-90">
-          {slides[currentSlide].description}
+          {slide.description}
         </p>
 
         <div className="flex flex-col sm:flex-row gap-3 pt-2">
+          {content.primaryLabel && (
           <button
-            onClick={() =>
-              handleScrollNavigation("/admission#online-application")
-            }
+            onClick={() => goTo(content.primaryLink)}
             className="bg-[#D4A34A] text-black px-5 py-3 rounded-md font-semibold hover:bg-[#D4A34A]/80 transition text-sm sm:text-base cursor-pointer"
           >
-            Apply Now
+            {content.primaryLabel}
           </button>
+          )}
 
+          {content.secondaryLabel && (
           <button
-            onClick={() => navigate("/student/portal/login")}
+            onClick={() => goTo(content.secondaryLink)}
             className="border border-white px-5 py-3 rounded-md font-semibold hover:bg-white hover:text-black transition text-sm sm:text-base cursor-pointer"
           >
-            Visit Student Portal
+            {content.secondaryLabel}
           </button>
+          )}
         </div>
       </div>
     </div>

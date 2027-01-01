@@ -7,6 +7,7 @@ interface ProgramCardProps {
   durationTwo?: string;
   mode: string;
   image: string;
+  onLearnMore?: () => void;
 }
 
 export const ProgramCard = ({
@@ -16,6 +17,7 @@ export const ProgramCard = ({
   durationTwo,
   mode,
   image,
+  onLearnMore,
 }: ProgramCardProps) => {
   return (
     <div className="bg-white rounded-2xl shadow-md overflow-hidden border border-gray-100">
@@ -46,10 +48,15 @@ export const ProgramCard = ({
         <h3 className="text-xl font-bold text-gray-900 mb-3">{title}</h3>
         <p className="text-[#0B2545] text-lg leading-relaxed mb-4">{desc}</p>
 
-        <button className="flex items-center gap-2 text-[#0B2545] font-medium text-sm">
-          Learn More
-          <ArrowRight size={16} />
-        </button>
+        {onLearnMore && (
+          <button
+            onClick={onLearnMore}
+            className="flex items-center gap-2 text-[#0B2545] font-medium text-sm cursor-pointer"
+          >
+            Learn More
+            <ArrowRight size={16} />
+          </button>
+        )}
       </div>
     </div>
   );

@@ -1,7 +1,10 @@
 import { useLocation, useNavigate } from "react-router-dom";
 import { navLinks } from "../../lib/nav_links";
 import { ChevronDown, Menu, X } from "lucide-react";
-import { useState } from "react";
+import { useMemo, useState } from "react";
+import { useGetLayoutQuery } from "../../cms/api/cms.api";
+import { isLinkVisible, scrollToHash } from "../../cms/nav";
+import { getMediaUrl } from "../../utils/media";
 
 
 const Header = () => {
@@ -12,6 +15,32 @@ const Header = () => {
 
   const toggleMobile = () => setMobileOpen(!mobileOpen);
 
+  // Logo, Apply button and Student Login come from the CMS; links to sections the admin turned off are hidden.
+  const { data: layout } = useGetLayoutQuery();
+  const header = layout?.header;
+  const showApply = header ? header.showApply && !!header.applyLabel : true;
+  const applyLabel = header?.applyLabel || "Apply";
+  const applyLink = header?.applyLink || "/admission#online-application";
+  const links = useMemo(() => {
+    type Item = { name: string; path: string };
+    type NavItem = { name: string; path: string } | { name: string; dropdown: readonly Item[] };
+    const out: NavItem[] = [];
+    for (const link of navLinks as readonly NavItem[]) {
+      if ("dropdown" in link) {
+        const items = link.dropdown.filter((i) => isLinkVisible(i.path, layout?.nav));
+        if (items.length) out.push({ name: link.name, dropdown: items });
+      } else if (link.name === "Student Login") {
+        if (header && !header.showStudentLogin) continue;
+        out.push({ name: header?.studentLoginLabel || link.name, path: header?.studentLoginUrl || link.path });
+      } else if (layout?.pages[link.path.replace("/", "")] === false) {
+        continue;
+      } else {
+        out.push(link);
+      }
+    }
+    return out;
+  }, [layout, header]);
+
   const isExternal = (path?: string) => {
     if (!path) return false;
     return /^(https?:)?\/\//.test(path) || path.startsWith("mailto:");
@@ -19,21 +48,8 @@ const Header = () => {
 
   const handleScrollNavigation = (path: string) => {
     const [route, hash] = path.split("#");
-
     navigate(route);
-
-    setTimeout(() => {
-      if (hash) {
-        const section = document.getElementById(hash);
-        if (!section) return;
-
-        const yOffset = -160;
-        const y =
-          section.getBoundingClientRect().top + window.pageYOffset + yOffset;
-
-        window.scrollTo({ top: y, behavior: "smooth" });
-      }
-    }, 300);
+    scrollToHash(hash);
   };
 
   return (
@@ -44,7 +60,7 @@ const Header = () => {
           onClick={() => navigate("/")}
           className="text-xl font-semibold cursor-pointer"
         >
-          <img src="/logo.svg" alt="Church Logo" />
+          <img src={getMediaUrl(header?.logo) || "/logo.svg"} alt={header?.logoAlt || "Logo"} />
         </figure>
 
         {/* MOBILE TOGGLE */}
@@ -54,7 +70,7 @@ const Header = () => {
 
         {/* DESKTOP NAV */}
         <nav className="hidden lg:flex items-center space-x-8 text-[15px] text-[#0A2240]">
-          {navLinks.map((link) => {
+          {links.map((link) => {
             interface NavLink {
               name: string;
               path?: string;
@@ -145,14 +161,14 @@ const Header = () => {
 
         {/* DESKTOP ACTION BUTTONS */}
         <div className="hidden lg:flex items-center gap-4">
-          <button
-            onClick={() =>
-              handleScrollNavigation("/admission#online-application")
-            }
-            className="px-4 py-2 bg-[#D4A95E] rounded-lg text-white cursor-pointer"
-          >
-            Apply
-          </button>
+          {showApply && (
+            <button
+              onClick={() => handleScrollNavigation(applyLink)}
+              className="px-4 py-2 bg-[#D4A95E] rounded-lg text-white cursor-pointer"
+            >
+              {applyLabel}
+            </button>
+          )}
         </div>
       </div>
 
@@ -164,7 +180,7 @@ const Header = () => {
           }`}
       >
         <div className="p-6 text-[#0A2240] space-y-4">
-          {navLinks.map((link) => {
+          {links.map((link) => {
             const isParentActive =
               "dropdown" in link &&
               link.dropdown.some((item) => {
@@ -244,15 +260,17 @@ const Header = () => {
           })}
 
           {/* MOBILE BUTTONS */}
-          <button
-            onClick={() => {
-              handleScrollNavigation("/admission#online-application");
-              setMobileOpen(false);
-            }}
-            className="w-full px-4 py-2 bg-[#D4A95E] rounded-lg text-white cursor-pointer"
-          >
-            Apply
-          </button>
+          {showApply && (
+            <button
+              onClick={() => {
+                handleScrollNavigation(applyLink);
+                setMobileOpen(false);
+              }}
+              className="w-full px-4 py-2 bg-[#D4A95E] rounded-lg text-white cursor-pointer"
+            >
+              {applyLabel}
+            </button>
+          )}
         </div>
       </div>
     </header>

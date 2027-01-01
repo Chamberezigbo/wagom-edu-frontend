@@ -1,40 +1,45 @@
+import type { AboutHeroContent } from "../../../../cms/types";
+import { getMediaUrl } from "../../../../utils/media";
+import { useNavigate } from "react-router-dom";
+import { scrollToHash } from "../../../../cms/nav";
 import { ArrowRight } from "lucide-react";
 // import ChurchBuilding from "../../../../assets/images/church.png";
-import AboutHeroImg1 from "../../../../assets/images/featured-img-1.jpg";
-import AboutHeroImg2 from "../../../../assets/images/featured-img-2.jpg";
-import AboutHeroImg3 from "../../../../assets/images/featured-img-3.jpg";
 import { CircleIcon } from "../../../../assets/icons/svg_icons";
 import { GoArrowDownRight } from "react-icons/go";
 import { IoStarSharp } from "react-icons/io5";
 
-const AboutHero = () => {
+const AboutHero = ({ content }: { content: AboutHeroContent }) => {
+  const navigate = useNavigate();
+  const go = (path: string) => {
+    if (!path) return;
+    if (/^(https?:)?\/\//.test(path)) return void window.open(path, "_blank", "noopener,noreferrer");
+    const [route, hash] = path.split("#");
+    navigate(route || "/about");
+    scrollToHash(hash);
+  };
   return (
     <section className="py-24 px-6 bg-white overflow-hidden mt-35">
       <div className="max-w-7xl mx-auto flex flex-col lg:flex-row items-center gap-20">
         {/* LEFT */}
         <div className="flex-1 space-y-6">
-          <h1 className="text-5xl md:text-6xl font-bold text-[#0B2545] leading-tight">
-            About Our Seminary
-          </h1>
+          <h1 className="text-5xl md:text-6xl font-bold text-[#0B2545] leading-tight">{content.heading}</h1>
 
-          <p className="text-lg text-gray-600 leading-relaxed w-[90%]">
-            Equipping men and women for servant leadership in the church and
-            world through rigorous theological education grounded in Scripture,
-            shaped by tradition, and responsive to the contemporary challenges
-            of ministry.
+          <p className="text-lg text-gray-600 leading-relaxed w-[90%]">{content.text}
           </p>
 
-          <button className="bg-[#D4A34A] hover:bg-[#c29344] text-white px-8 py-3 rounded-lg font-semibold flex items-center gap-2 shadow-md transition">
-            Our Story
+          {content.buttonLabel && (
+          <button className="bg-[#D4A34A] hover:bg-[#c29344] text-white px-8 py-3 rounded-lg font-semibold flex items-center gap-2 shadow-md transition" onClick={() => go(content.buttonLink)}>
+            {content.buttonLabel}
             <ArrowRight className="w-5" />
           </button>
+          )}
         </div>
 
         {/* RIGHT — EXACT COPY POSITIONING */}
         <div className="flex-1 relative h-[520px]">
           {/* TOP LEFT - LARGE */}
           <div className="absolute top-10 left-0 w-70 h-[290px] rounded-3xl overflow-hidden">
-            <img src={AboutHeroImg3} className="w-full h-full object-cover" />
+            <img src={getMediaUrl(content.image3)} className="w-full h-full object-cover" />
           </div>
 
           {/* STAR - TOP LEFT */}
@@ -47,12 +52,12 @@ const AboutHero = () => {
 
           {/* TOP RIGHT - LARGE */}
           <div className="absolute top-30 right-6 w-70 h-[290px] rounded-3xl overflow-hidden">
-            <img src={AboutHeroImg2} className="w-full h-full object-cover" />
+            <img src={getMediaUrl(content.image2)} className="w-full h-full object-cover" />
           </div>
 
           {/* BOTTOM LEFT - MEDIUM */}
           <div className="absolute -bottom-12 -left-10 w-100 h-[220px] rounded-3xl overflow-hidden">
-            <img src={AboutHeroImg1} className="w-full h-full object-cover" />
+            <img src={getMediaUrl(content.image1)} className="w-full h-full object-cover" />
           </div>
 
           {/* CIRCLE - CENTER */}
