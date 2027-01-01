@@ -1,4 +1,5 @@
-import { Link, Outlet, useLocation } from "react-router-dom";
+import HomeLink from "../../../general/components/home_link";
+import { Outlet, useLocation } from "react-router-dom";
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import ImageSlider from "../../../general/ui/ImageSlider";
@@ -20,7 +21,7 @@ const AdimAuthView: React.FC = () => {
   return (
     <div className="h-screen flex flex-col relative">
       <h1 className="absolute top-15 left-50 lg:left-60 xl:left-90 transform -translate-x-1/2 text-[#0A2240] text-2xl font-semibold font-inter">
-        <Link to="/">Return to Home</Link>
+        <HomeLink />
       </h1>
       <div className="flex flex-1 lg:overflow-hidden">
         {/* Left Section - Login/Register Form */}

@@ -7,7 +7,7 @@ import {
 
 export interface AuthUser {
   name: string;
-  role: "admin" | "student";
+  role: "admin" | "student" | "lecturer";
   token: string;
 }
 

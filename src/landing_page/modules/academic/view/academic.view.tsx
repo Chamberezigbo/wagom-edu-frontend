@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import ProgrammesOffered from "../components/programmes_offered";
 import AcademicDepartment from "../components/academic_department";
 import AcademicSearch from "../components/academic_search";
 import { useGetPageQuery } from "../../../../cms/api/cms.api";
@@ -52,6 +53,7 @@ const AcademicView = () => {
 
   return (
     <section>
+      <ProgrammesOffered />
       {search && (
         <AcademicSearch
           content={search}

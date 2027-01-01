@@ -1,6 +1,14 @@
+import VerifyTranscriptView from "../landing_page/modules/verify/verify_transcript.view";
+import ResultsView from "../portals/student_portal/modules/academics/view/results.view";
+import RegistrationView from "../portals/student_portal/modules/academics/view/registration.view";
+import { MyCoursesSwitch, CourseDetailSwitch } from "../general/dashboard_layout/role_switch";
+import RoleGuard from "../general/dashboard_layout/role_guard";
+import LecturerLogin from "../portals/lecturer_portal/components/lecturer_login";
+import AcademicsView from "../portals/admin_portal/modules/academics/view/academics.view";
 import ContentView from "../portals/admin_portal/modules/content/view/content.view";
 import SectionEditor from "../portals/admin_portal/modules/content/components/section_editor";
 import type { RouteObject } from "react-router-dom";
+import { homeLoader } from "./host_redirect";
 import MainLayout from "../general/layout/main_layout";
 // import HomeView from "../landing_page/modules/home/view/home.view";
 import AboutView from "../landing_page/modules/about/view/about.view";
@@ -61,6 +69,12 @@ export default function appRouter(): RouteObject[] {
       element: <StudentResetPassword />,
     },
 
+    // Lecturer login
+    {
+      path: "/lecturer/portal",
+      element: <LecturerLogin />,
+    },
+
     // Admin Auth Routes
     {
       path: "/admin/portal",
@@ -96,6 +110,7 @@ export default function appRouter(): RouteObject[] {
       children: [
         {
           index: true,
+          loader: homeLoader,
           element: <AdmissionView />,
         },
         {
@@ -117,6 +132,10 @@ export default function appRouter(): RouteObject[] {
         {
           path: "/more",
           element: <MoreView />,
+        },
+        {
+          path: "/verify/:code",
+          element: <VerifyTranscriptView />,
         },
       ],
     },
@@ -149,6 +168,26 @@ export default function appRouter(): RouteObject[] {
             {
               path: "overview",
               element: <AdminDashboardView />,
+            },
+            {
+              element: <RoleGuard roles={["admin"]} />,
+              children: [{ path: "academics", element: <AcademicsView /> }],
+            },
+            {
+              // "My courses" is shown to lecturers (their teaching) and students (their studies)
+              path: "my-courses",
+              element: <MyCoursesSwitch />,
+            },
+            {
+              path: "my-courses/:id",
+              element: <CourseDetailSwitch />,
+            },
+            {
+              element: <RoleGuard roles={["student"]} />,
+              children: [
+                { path: "registration", element: <RegistrationView /> },
+                { path: "results", element: <ResultsView /> },
+              ],
             },
             {
               path: "content",

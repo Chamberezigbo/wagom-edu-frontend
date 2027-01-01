@@ -20,6 +20,7 @@ interface LoginResponse {
 
 export interface StudentsLoginRequest {
   email: string;
+  password: string;
 }
 
 export interface StudentsLoginResponse {

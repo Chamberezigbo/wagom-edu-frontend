@@ -2,7 +2,7 @@
 import { NavLink, useNavigate } from "react-router-dom";
 import { useState } from "react";
 import { LogOut, X } from "lucide-react";
-import { adminMenu, userMenu } from "../../lib/sidebar_links";
+import { adminMenu, lecturerMenu, userMenu } from "../../lib/sidebar_links";
 import LogoutModal from "./modal/logout.modal";
 import { motion, AnimatePresence } from "framer-motion";
 import { useDispatch } from "react-redux";
@@ -25,7 +25,7 @@ export default function Sidebar({
   setMobileOpen?: (open: boolean) => void;
 }) {
   const navigate = useNavigate();
-  const menu: MenuItem[] = role === "admin" ? adminMenu : userMenu;
+  const menu: MenuItem[] = role === "admin" ? adminMenu : role === "lecturer" ? lecturerMenu : userMenu;
   const dispatch = useDispatch();
 
   const [logoutModal, setLogoutModal] = useState(false);
@@ -44,7 +44,7 @@ export default function Sidebar({
       // ignore
     }
     dispatch(logout());
-    navigate(role === "admin" ? "/admin/portal" : "/student/portal/login");
+    navigate(role === "admin" ? "/admin/portal" : role === "lecturer" ? "/lecturer/portal" : "/student/portal/login");
   };
 
   // Sidebar body content (we reuse for desktop + mobile)
