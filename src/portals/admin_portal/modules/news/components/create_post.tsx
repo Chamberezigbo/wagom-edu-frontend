@@ -5,6 +5,8 @@ import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { useCreateNewsMutation } from "../api/news.api";
 import { toast } from "sonner";
+import { NewsExtraFields } from "./news_extra_fields";
+import { useNewsCategories } from "../news_categories";
 
 export default function CreateNewsPost() {
   const navigate = useNavigate();
@@ -14,9 +16,11 @@ export default function CreateNewsPost() {
     summary: "",
     category: "",
     messageBody: "",
+    imageUrl: "",
+    published: true,
   });
 
-  const categories = ["Academics", "Events", "Announcements", "General"];
+  const categories = useNewsCategories(formData.category);
 
   const handleSubmit = async () => {
     if (
@@ -35,18 +39,21 @@ export default function CreateNewsPost() {
         body: formData.messageBody,
         summary: formData.summary,
         category: formData.category,
+        imageUrl: formData.imageUrl,
+        published: formData.published,
       }).unwrap();
 
-      toast.success("News published successfully!");
+      toast.success(formData.published ? "News published successfully!" : "Draft saved.");
       setFormData({
         title: "",
         summary: "",
         category: "",
         messageBody: "",
+        imageUrl: "",
+        published: true,
       });
       navigate("/dashboard/admin-news");
     } catch (err: any) {
-      toast.error(err?.data?.message || "Failed to publish news. Please try again.");
       toast.error(
         err?.data?.message || "Failed to publish news. Please try again.",
       );
@@ -59,6 +66,8 @@ export default function CreateNewsPost() {
       summary: "",
       category: "",
       messageBody: "",
+      imageUrl: "",
+      published: true,
     });
     navigate("/dashboard/admin-news");
   };
@@ -164,6 +173,12 @@ export default function CreateNewsPost() {
               className="w-full px-4 py-3 border border-gray-300 rounded-lg outline-none transition resize-none"
             />
           </div>
+
+          <NewsExtraFields
+            imageUrl={formData.imageUrl}
+            published={formData.published}
+            onChange={(patch) => setFormData({ ...formData, ...patch })}
+          />
 
           {/* Action Buttons */}
           <div className="flex items-center gap-3 pt-4">

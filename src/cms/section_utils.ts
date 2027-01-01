@@ -9,6 +9,17 @@ export function paragraphs(text?: string): string[] {
     .filter(Boolean);
 }
 
+/** Course levels are compared without the apostrophe, so "Master's" equals "Masters". */
+export const normalizeLevel = (level: string) => level.replace(/'/g, "").trim();
+
+/** Splits a textarea value into one entry per non-empty line. */
+export function lines(text?: string): string[] {
+  return (text ?? "")
+    .split("\n")
+    .map((l) => l.trim())
+    .filter(Boolean);
+}
+
 /** Content of one section of a page (or undefined if it is turned off). */
 export function usePageSection<T>(page: CmsPage, key: string): { content?: T; isLoading: boolean } {
   const { data, isLoading } = useGetPageQuery(page);

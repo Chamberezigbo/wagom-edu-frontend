@@ -1,14 +1,12 @@
 import { GraduationCap, ChevronRight } from "lucide-react";
-import admissionImage from "../../../../assets/images/admissionImage.png";
 import { useNavigate } from "react-router-dom";
+import { getMediaUrl } from "../../../../utils/media";
+import type { AdmissionHeroContent } from "../../../../cms/types";
 
-const AdmissionHero = () => {
+const AdmissionHero = ({ content }: { content: AdmissionHeroContent }) => {
+  const admissionImage = getMediaUrl(content.image);
   const navigate = useNavigate();
-  const stats = [
-    { number: "500+", label: "Students Enrolled" },
-    { number: "25+", label: "Programs Offered" },
-    { number: "34+", label: "Years of Excellence" },
-  ];
+  const stats = content.stats;
 
   const handleScrollNavigation = (path: string) => {
     const [route, hash] = path.split("#");
@@ -39,29 +37,28 @@ const AdmissionHero = () => {
             <div className="inline-flex items-center gap-2 px-4 py-2 border-2 border-[#D4A34A] text-[#D4A34A] rounded-full bg-[#FCAF2314]">
               <GraduationCap className="w-5 h-5" />
               <span className="font-semibold text-sm font-inter">
-                Now Accepting Applications
+                {content.badge}
               </span>
             </div>
 
             {/* Heading */}
             <h2 className="text-lg font-medium text-white leading-relaxed">
-              Begin Your Journey at WAGGOM Theological Seminary
+              {content.heading}
             </h2>
 
             {/* Description */}
             <p className="text-lg font-medium text-white leading-relaxed">
-              Apply for Undergraduate, Master's, and Certificate Programs. Equip
-              yourself for transformative ministry and servant leadership.
+              {content.text}
             </p>
 
             {/* CTA Button */}
             <button
               onClick={() =>
-                handleScrollNavigation("/admission#online-application")
+                handleScrollNavigation(content.buttonLink)
               }
               className="group flex items-center gap-2 bg-[#D4A34A] border border-[#D4A34A] text-gray-900 p-2 rounded-xl font-bold text-lg transition-all transform hover:scale-105 cursor-pointer"
             >
-              <span>Start Application</span>
+              <span>{content.buttonLabel}</span>
               <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
             </button>
 

@@ -1,5 +1,14 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
-import { getSecureItem } from "../../../../../utils/secureStorage";
+import { getAdminToken } from "../../../../../cms/admin_token";
+import { cmsApi } from "../../../../../cms/api/cms.api";
+
+// Admin changes must refresh the public news list (home ticker, News page).
+const refreshPublicNews = {
+  async onQueryStarted(_arg: unknown, { dispatch, queryFulfilled }: { dispatch: (a: unknown) => unknown; queryFulfilled: Promise<unknown> }) {
+    await queryFulfilled.catch(() => undefined);
+    dispatch(cmsApi.util.invalidateTags(["News"]));
+  },
+};
 
 const BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
@@ -8,6 +17,8 @@ interface CreateNewsRequest {
   body: string;
   summary: string;
   category: string;
+  imageUrl?: string;
+  published?: boolean;
 }
 
 interface NewsData {
@@ -16,6 +27,8 @@ interface NewsData {
   summary: string;
   category: string;
   body: string;
+  imageUrl: string | null;
+  published: boolean;
   createdAt: string;
   updatedAt: string;
 }
@@ -30,7 +43,7 @@ export const newsApi = createApi({
   baseQuery: fetchBaseQuery({
     baseUrl: BASE_URL,
     prepareHeaders: (headers) => {
-      const token = getSecureItem("token");
+      const token = getAdminToken();
       if (token) {
         headers.set("authorization", `Bearer ${token}`);
       }
@@ -46,6 +59,7 @@ export const newsApi = createApi({
         body: newsData,
       }),
       invalidatesTags: ["News"],
+      ...refreshPublicNews,
     }),
 
 
@@ -64,6 +78,7 @@ export const newsApi = createApi({
         method: "DELETE",
       }),
       invalidatesTags: ["News"],
+      ...refreshPublicNews,
     }),
 
 
@@ -74,6 +89,7 @@ export const newsApi = createApi({
         body: newsData,
       }),
       invalidatesTags: ["News"],
+      ...refreshPublicNews,
     }),
 
 

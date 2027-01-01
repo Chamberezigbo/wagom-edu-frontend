@@ -214,7 +214,7 @@ export function ScalarInput({
 
 // ---------- Lists ----------
 
-function itemSummary(item: Values, fields: ScalarField[]): string {
+function itemSummary(item: Values, fields: Field[]): string {
   const textField = fields.find((f) => ["text", "textarea", "email"].includes(f.type) && item[f.name]);
   const value = textField ? String(item[textField.name]) : "";
   return value.length > 60 ? `${value.slice(0, 60)}…` : value;
@@ -289,15 +289,24 @@ export function ListInput({
             </div>
             {open === index && (
               <div className="border-t border-gray-100 p-4 space-y-4 bg-gray-50/50">
-                {field.fields.map((sub) => (
-                  <ScalarInput
-                    key={sub.name}
-                    field={sub}
-                    value={item[sub.name]}
-                    idPrefix={`${field.name}-${index}`}
-                    onChange={(v) => update(index, { ...item, [sub.name]: v })}
-                  />
-                ))}
+                {field.fields.map((sub) =>
+                  sub.type === "list" ? (
+                    <ListInput
+                      key={sub.name}
+                      field={sub}
+                      value={item[sub.name]}
+                      onChange={(v) => update(index, { ...item, [sub.name]: v })}
+                    />
+                  ) : (
+                    <ScalarInput
+                      key={sub.name}
+                      field={sub}
+                      value={item[sub.name]}
+                      idPrefix={`${field.name}-${index}`}
+                      onChange={(v) => update(index, { ...item, [sub.name]: v })}
+                    />
+                  ),
+                )}
               </div>
             )}
           </div>

@@ -1,5 +1,14 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
-import { getSecureItem } from "../../../../../utils/secureStorage";
+import { getAdminToken } from "../../../../../cms/admin_token";
+import { eventsApi } from "../../../../../landing_page/modules/home/api/events.api";
+
+// Admin changes must refresh the public pages that show this data.
+const refreshPublic = {
+  async onQueryStarted(_arg: unknown, { dispatch, queryFulfilled }: { dispatch: (a: unknown) => unknown; queryFulfilled: Promise<unknown> }) {
+    await queryFulfilled.catch(() => undefined);
+    dispatch(eventsApi.util.invalidateTags([{ type: "Events", id: "LIST" }]));
+  },
+};
 
 const BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
@@ -30,7 +39,7 @@ export const eventApi = createApi({
   baseQuery: fetchBaseQuery({
     baseUrl: BASE_URL,
     prepareHeaders: (headers) => {
-      const token = getSecureItem("token");
+      const token = getAdminToken();
       if (token) {
         headers.set("authorization", `Bearer ${token}`);
       }
@@ -46,6 +55,7 @@ export const eventApi = createApi({
         body: eventData,
       }),
       invalidatesTags: ["Events"],
+      ...refreshPublic,
     }),
     getEvents: builder.query<{ success: boolean; data: EventData[] }, void>({
       query: () => ({
@@ -60,6 +70,7 @@ export const eventApi = createApi({
         method: "DELETE",
       }),
       invalidatesTags: ["Events"],
+      ...refreshPublic,
     }),
     updateEvent: builder.mutation<
       CreateEventResponse,
@@ -71,6 +82,7 @@ export const eventApi = createApi({
         body: eventData,
       }),
       invalidatesTags: ["Events"],
+      ...refreshPublic,
     }),
   }),
 });

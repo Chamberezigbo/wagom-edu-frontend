@@ -402,3 +402,27 @@ export const Cross = ({
     </defs>
   </svg>
 );
+
+export const TestimonyIcon = ({
+  width = 32,
+  height = 32,
+  stroke = "#D4A34A",
+  ...props
+}) => (
+  <svg
+    width={width}
+    height={height}
+    fill="none"
+    stroke={stroke}
+    strokeWidth="1.5"
+    viewBox="0 0 24 24"
+    xmlns="http://www.w3.org/2000/svg"
+    {...props}
+  >
+    <path
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      d="M7 8h10M7 12h6m-9 8h16a2 2 0 002-2V6a2 2 0 00-2-2H4a2 2 0 00-2 2v12a2 2 0 002 2z"
+    />
+  </svg>
+);
