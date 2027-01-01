@@ -12,8 +12,9 @@ export interface RegistrationCourse {
   offeringId: string;
   course: { id: string; code: string; title: string; creditUnits: number };
   lecturer: { name: string; title: string | null } | null;
-  type: "core" | "elective";
+  type: "core" | "elective" | "carryover";
   registered: boolean;
+  missing: string[];
 }
 export interface Registration {
   semester: { id: string; name: string; number: number; session: { name: string } } | null;
@@ -27,6 +28,22 @@ export interface StudentProfile {
   programme: { code: string; name: string; award: string };
   level: { name: string };
   currentSemester: { name: string; session: { name: string } } | null;
+}
+export interface ResultCourse {
+  code: string;
+  title: string;
+  units: number;
+  total: number;
+  grade: string;
+  points: number;
+  passed: boolean;
+}
+export interface AcademicRecord {
+  semesters: { session: string; semester: string; courses: ResultCourse[]; units: number; gpa: number }[];
+  cgpa: number;
+  unitsPassed: number;
+  unitsAttempted: number;
+  carryover: { courseId: string; code: string; title: string; units: number }[];
 }
 export interface MyCourse {
   offeringId: string;
@@ -83,6 +100,7 @@ export const studentAcademicsApi = createApi({
       query: (offeringId) => ({ url: `/registration/${offeringId}`, method: "DELETE" }),
       invalidatesTags: ["Registration", "Courses"],
     }),
+    getResults: b.query<AcademicRecord, void>({ query: () => "/results", transformResponse: unwrap<AcademicRecord> }),
     getMyCourses: b.query<MyCourse[], void>({ query: () => "/courses", transformResponse: unwrap<MyCourse[]>, providesTags: ["Courses"] }),
     getMyCourse: b.query<CourseDetail, string>({ query: (id) => `/courses/${id}`, transformResponse: unwrap<CourseDetail> }),
   }),
@@ -94,6 +112,7 @@ export const {
   useRegisterMutation,
   useRegisterAllCoreMutation,
   useDropMutation,
+  useGetResultsQuery,
   useGetMyCoursesQuery,
   useGetMyCourseQuery,
 } = studentAcademicsApi;

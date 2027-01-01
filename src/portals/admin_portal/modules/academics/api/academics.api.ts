@@ -9,6 +9,8 @@ import type {
   Applicant,
   Programme,
   ProgrammeSummary,
+  SheetGroup,
+  Submission,
   StudentRow,
   Session,
 } from "../academics.types";
@@ -30,7 +32,7 @@ export const academicsApi = createApi({
       return headers;
     },
   }),
-  tagTypes: ["Students", "Programmes", "Programme", "Courses", "Sessions", "Offerings", "Lecturers", "Scales"],
+  tagTypes: ["Results", "Students", "Programmes", "Programme", "Courses", "Sessions", "Offerings", "Lecturers", "Scales"],
   endpoints: (b) => ({
     getAwards: b.query<string[], void>({ query: () => "/awards", transformResponse: unwrap<string[]> }),
 
@@ -152,6 +154,25 @@ export const academicsApi = createApi({
       transformResponse: unwrap<{ password: string }>,
     }),
 
+    getSubmissions: b.query<Submission[], boolean>({
+      query: (all) => ({ url: "/results", params: all ? { all: "true" } : {} }),
+      transformResponse: unwrap<Submission[]>,
+      providesTags: ["Results"],
+    }),
+    getAdminSheet: b.query<SheetGroup[], string>({
+      query: (id) => `/offerings/${id}/results`,
+      transformResponse: unwrap<SheetGroup[]>,
+      providesTags: ["Results"],
+    }),
+    approveResults: b.mutation<{ approved: number }, string>({
+      query: (id) => ({ url: `/offerings/${id}/results/approve`, method: "POST" }),
+      invalidatesTags: ["Results"],
+    }),
+    returnResults: b.mutation<{ returned: number }, { id: string; note: string }>({
+      query: ({ id, note }) => ({ url: `/offerings/${id}/results/return`, method: "POST", body: { note } }),
+      invalidatesTags: ["Results"],
+    }),
+
     getLecturers: b.query<Lecturer[], void>({
       query: () => "/lecturers",
       transformResponse: unwrap<Lecturer[]>,
@@ -195,6 +216,10 @@ export const {
   useEnrolStudentMutation,
   useUpdateStudentMutation,
   useResetStudentPasswordMutation,
+  useGetSubmissionsQuery,
+  useGetAdminSheetQuery,
+  useApproveResultsMutation,
+  useReturnResultsMutation,
   useGetLecturersQuery,
   useSaveLecturerMutation,
   useDeleteLecturerMutation,

@@ -9,6 +9,7 @@ import {
   useGetOfferingQuery,
   useSaveOutlineMutation,
 } from "../api/lecturer.api";
+import ScoreSheet from "../components/score_sheet";
 import type { OfferingDetail } from "../lecturer.types";
 
 const input =
@@ -196,6 +197,7 @@ export default function CourseEditorView() {
       {/* keyed so a saved outline reloads the form with the stored values */}
       <Outline key={`o-${data.id}-${data.weeks.length}`} offering={data} />
       <Materials offering={data} />
+      <ScoreSheet offeringId={data.id} />
       <ClassList offeringId={data.id} />
     </div>
   );

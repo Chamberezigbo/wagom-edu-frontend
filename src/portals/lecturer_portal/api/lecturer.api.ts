@@ -1,7 +1,7 @@
 import { createApi, fetchBaseQuery, type BaseQueryFn, type FetchArgs, type FetchBaseQueryError } from "@reduxjs/toolkit/query/react";
 import { getSecureItem } from "../../../utils/secureStorage";
 import { logout } from "../../../auth/slice/auth.slice";
-import type { ClassMember, LecturerProfile, Material, OfferingDetail, OfferingSummary } from "../lecturer.types";
+import type { ClassMember, SheetGroup, LecturerProfile, Material, OfferingDetail, OfferingSummary } from "../lecturer.types";
 
 interface ApiResponse<T> {
   success: boolean;
@@ -29,7 +29,7 @@ const baseQuery: BaseQueryFn<string | FetchArgs, unknown, FetchBaseQueryError> =
 export const lecturerApi = createApi({
   reducerPath: "lecturerApi",
   baseQuery,
-  tagTypes: ["Offerings", "Offering"],
+  tagTypes: ["Offerings", "Offering", "Sheet"],
   endpoints: (b) => ({
     login: b.mutation<
       { accessToken: string; lecturer: LecturerProfile },
@@ -56,6 +56,21 @@ export const lecturerApi = createApi({
       transformResponse: unwrap<ClassMember[]>,
       providesTags: (_r, _e, id) => [{ type: "Offering", id }],
     }),
+    getSheet: b.query<SheetGroup[], string>({
+      query: (id) => `/offerings/${id}/results`,
+      transformResponse: unwrap<SheetGroup[]>,
+      providesTags: (_r, _e, id) => [{ type: "Sheet", id }],
+    }),
+    saveScores: b.mutation<{ saved: number; locked: number }, { id: string; entries: { registrationId: string; scores: Record<string, number | null> }[] }>({
+      query: ({ id, entries }) => ({ url: `/offerings/${id}/results`, method: "PUT", body: { entries } }),
+      transformResponse: unwrap<{ saved: number; locked: number }>,
+      invalidatesTags: (_r, _e, a) => [{ type: "Sheet", id: a.id }],
+    }),
+    submitScores: b.mutation<{ submitted: number }, string>({
+      query: (id) => ({ url: `/offerings/${id}/results/submit`, method: "POST" }),
+      transformResponse: unwrap<{ submitted: number }>,
+      invalidatesTags: (_r, _e, id) => [{ type: "Sheet", id }],
+    }),
     saveOutline: b.mutation<OfferingDetail, { id: string; overview: string; weeks: { topic: string; details: string }[] }>({
       query: ({ id, ...body }) => ({ url: `/offerings/${id}/outline`, method: "PUT", body }),
       transformResponse: unwrap<OfferingDetail>,
@@ -78,6 +93,9 @@ export const {
   useGetOfferingsQuery,
   useGetOfferingQuery,
   useGetClassListQuery,
+  useGetSheetQuery,
+  useSaveScoresMutation,
+  useSubmitScoresMutation,
   useSaveOutlineMutation,
   useAddMaterialMutation,
   useDeleteMaterialMutation,

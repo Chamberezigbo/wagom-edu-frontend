@@ -101,3 +101,17 @@ export interface StudentRow {
   level: { id: string; name: string; order: number };
   _count: { registrations: number };
 }
+
+export interface Submission {
+  offeringId: string;
+  course: { code: string; title: string };
+  lecturer: { name: string } | null;
+  semester: { name: string; session: { name: string } };
+  submitted: number;
+  approved: number;
+}
+export interface SheetGroup {
+  programme: { id: string; code: string; name: string };
+  components: { name: string; weight: number }[];
+  students: { registrationId: string; matricNo: string; name: string; scores: Record<string, number | null>; total: number | null; grade: string | null; status: string }[];
+}

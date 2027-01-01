@@ -3,6 +3,7 @@ import ProgrammesPanel from "../components/programmes_panel";
 import CoursesPanel from "../components/courses_panel";
 import SessionsPanel from "../components/sessions_panel";
 import LecturersPanel from "../components/lecturers_panel";
+import ResultsPanel from "../components/results_panel";
 import StudentsPanel from "../components/students_panel";
 import GradingPanel from "../components/grading_panel";
 
@@ -11,6 +12,7 @@ const TABS = [
   { id: "courses", label: "Courses", Panel: CoursesPanel },
   { id: "sessions", label: "Sessions & semesters", Panel: SessionsPanel },
   { id: "students", label: "Students", Panel: StudentsPanel },
+  { id: "results", label: "Results", Panel: ResultsPanel },
   { id: "lecturers", label: "Lecturers", Panel: LecturersPanel },
   { id: "grading", label: "Grading scales", Panel: GradingPanel },
 ];

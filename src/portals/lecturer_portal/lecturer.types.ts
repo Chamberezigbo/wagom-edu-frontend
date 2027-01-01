@@ -37,3 +37,19 @@ export interface ClassMember {
   surname: string;
   otherNames: string | null;
 }
+export interface SheetStudent {
+  registrationId: string;
+  matricNo: string;
+  name: string;
+  scores: Record<string, number | null>;
+  total: number | null;
+  grade: string | null;
+  status: "draft" | "submitted" | "approved";
+  note: string | null;
+}
+export interface SheetGroup {
+  programme: { id: string; code: string; name: string };
+  hasScale: boolean;
+  components: { name: string; weight: number }[];
+  students: SheetStudent[];
+}

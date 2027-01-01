@@ -31,7 +31,7 @@ export default function RegistrationView() {
     return <p className="p-6 text-gray-600">Registration is not open yet. Please check back when the new semester starts.</p>;
   }
 
-  const pendingCore = data.courses.filter((c) => c.type === "core" && !c.registered).length;
+  const pendingCore = data.courses.filter((c) => c.type !== "elective" && !c.registered && c.missing.length === 0).length;
 
   return (
     <div className="p-4 md:p-6 max-w-4xl font-inter">
@@ -68,9 +68,10 @@ export default function RegistrationView() {
                     {c.course.code} <span className="font-normal">{c.course.title}</span>
                   </p>
                   <p className="text-xs text-gray-500">
-                    {c.course.creditUnits} units · {c.type === "core" ? "Core" : "Elective"}
+                    {c.course.creditUnits} units · {c.type === "core" ? "Core" : c.type === "carryover" ? "Carryover (repeat)" : "Elective"}
                     {c.lecturer && ` · ${c.lecturer.title ?? ""} ${c.lecturer.name}`}
                   </p>
+                  {c.missing.length > 0 && !c.registered && <p className="text-xs text-red-600">Needs {c.missing.join(", ")} first</p>}
                 </div>
                 {c.registered ? (
                   <>
@@ -88,8 +89,9 @@ export default function RegistrationView() {
                 ) : (
                   <button
                     type="button"
+                    disabled={c.missing.length > 0}
                     onClick={() => run(() => register(c.offeringId).unwrap(), "Registered")}
-                    className="px-4 py-2 rounded-lg text-sm font-semibold text-[#0B2545] border border-[#D4A34A] hover:bg-amber-50 cursor-pointer"
+                    className="px-4 py-2 rounded-lg text-sm font-semibold text-[#0B2545] border border-[#D4A34A] hover:bg-amber-50 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
                   >
                     Register
                   </button>

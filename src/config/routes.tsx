@@ -1,3 +1,4 @@
+import ResultsView from "../portals/student_portal/modules/academics/view/results.view";
 import RegistrationView from "../portals/student_portal/modules/academics/view/registration.view";
 import { MyCoursesSwitch, CourseDetailSwitch } from "../general/dashboard_layout/role_switch";
 import RoleGuard from "../general/dashboard_layout/role_guard";
@@ -178,7 +179,10 @@ export default function appRouter(): RouteObject[] {
             },
             {
               element: <RoleGuard roles={["student"]} />,
-              children: [{ path: "registration", element: <RegistrationView /> }],
+              children: [
+                { path: "registration", element: <RegistrationView /> },
+                { path: "results", element: <ResultsView /> },
+              ],
             },
             {
               path: "content",
