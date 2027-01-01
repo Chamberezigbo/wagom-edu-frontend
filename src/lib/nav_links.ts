@@ -3,17 +3,17 @@ export const navLinks = [
   //   name: "Home",
   //   path: "/",
   // },
-  // {
-  //   name: "About",
-  //   dropdown: [
-  //     { name: "Our Story", path: "/about#our-story" },
-  //     { name: "Our Journey", path: "/about#our-journey" },
-  //     { name: "What drives us", path: "/about#what-drives-us" },
-  //     { name: "Accreditation", path: "/about#accreditation" },
-  //     { name: "Leadership", path: "/about#leadership" },
-  //     { name: "Download", path: "/about#download-institutional-profile" },
-  //   ],
-  // },
+  {
+    name: "About",
+    dropdown: [
+      { name: "Our Story", path: "/about#our-story" },
+      { name: "Our Journey", path: "/about#our-journey" },
+      { name: "What drives us", path: "/about#what-drives-us" },
+      { name: "Accreditation", path: "/about#accreditation" },
+      { name: "Leadership", path: "/about#leadership" },
+      { name: "Download", path: "/about#download-institutional-profile" },
+    ],
+  },
   {
     name: "Admissions",
     dropdown: [
@@ -30,10 +30,10 @@ export const navLinks = [
     name: "Academics",
     path: "/academic",
   },
-  // {
-  //   name: "News",
-  //   dropdown: [{ name: "News & Updates", path: "/news-updates" }],
-  // },
+  {
+    name: "News",
+    dropdown: [{ name: "News & Updates", path: "/news-updates" }],
+  },
   {
     name: "Student Login",
     path: "https://portal.waths.com.ng/",
@@ -41,13 +41,13 @@ export const navLinks = [
   },
 
   // This is the only part thats different from the other dropdowns
-  // {
-  //   name: "More",
-  //   dropdown: [
-  //     { name: "Support the Ministry", path: "/more#support-the-ministry" },
-  //     { name: "Testimonies", path: "/more#testimonies" },
-  //     { name: "Gallery", path: "/more#gallery" },
-  //     { name: "Contact Us", path: "/more#contact-us" },
-  //   ],
-  // },
+  {
+    name: "More",
+    dropdown: [
+      { name: "Support the Ministry", path: "/more#support-the-ministry" },
+      { name: "Testimonies", path: "/more#testimonies" },
+      { name: "Gallery", path: "/more#gallery" },
+      { name: "Contact Us", path: "/more#contact-us" },
+    ],
+  },
 ] as const;
