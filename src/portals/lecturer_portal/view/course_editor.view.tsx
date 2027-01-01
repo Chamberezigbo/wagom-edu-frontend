@@ -5,6 +5,7 @@ import { apiErrorMessage } from "../../../cms/api/cms.api";
 import {
   useAddMaterialMutation,
   useDeleteMaterialMutation,
+  useGetClassListQuery,
   useGetOfferingQuery,
   useSaveOutlineMutation,
 } from "../api/lecturer.api";
@@ -148,6 +149,29 @@ function Materials({ offering }: { offering: OfferingDetail }) {
   );
 }
 
+function ClassList({ offeringId }: { offeringId: string }) {
+  const { data } = useGetClassListQuery(offeringId);
+  return (
+    <section className="bg-white rounded-xl border border-gray-200 p-5">
+      <h2 className="text-lg font-semibold text-gray-900 mb-3">Students registered ({data?.length ?? 0})</h2>
+      {!data?.length ? (
+        <p className="text-sm text-gray-500">No student has registered for this course yet.</p>
+      ) : (
+        <ol className="text-sm divide-y divide-gray-100 border border-gray-200 rounded-lg">
+          {data.map((s) => (
+            <li key={s.studentId} className="flex gap-4 p-2.5">
+              <span className="w-40 font-mono text-gray-500">{s.matricNo}</span>
+              <span>
+                {s.surname} {s.firstname} {s.otherNames ?? ""}
+              </span>
+            </li>
+          ))}
+        </ol>
+      )}
+    </section>
+  );
+}
+
 export default function CourseEditorView() {
   const { id = "" } = useParams();
   const { data, isLoading, isError } = useGetOfferingQuery(id);
@@ -172,6 +196,7 @@ export default function CourseEditorView() {
       {/* keyed so a saved outline reloads the form with the stored values */}
       <Outline key={`o-${data.id}-${data.weeks.length}`} offering={data} />
       <Materials offering={data} />
+      <ClassList offeringId={data.id} />
     </div>
   );
 }

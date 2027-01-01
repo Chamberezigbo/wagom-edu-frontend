@@ -2,6 +2,7 @@ import { configureStore } from "@reduxjs/toolkit";
 import authReducer from "../auth/slice/auth.slice";
 import { academicsApi } from "../portals/admin_portal/modules/academics/api/academics.api";
 import { lecturerApi } from "../portals/lecturer_portal/api/lecturer.api";
+import { studentAcademicsApi } from "../portals/student_portal/modules/academics/api/student_academics.api";
 import { cmsApi } from "../cms/api/cms.api";
 import { authApi } from "../auth/admin_auth/api/authApi";
 import { moreApi } from "../landing_page/modules/more/api/more.api";
@@ -17,6 +18,7 @@ export const store = configureStore({
     auth: authReducer,
     [authApi.reducerPath]: authApi.reducer,
     [cmsApi.reducerPath]: cmsApi.reducer,
+    [studentAcademicsApi.reducerPath]: studentAcademicsApi.reducer,
     [lecturerApi.reducerPath]: lecturerApi.reducer,
     [academicsApi.reducerPath]: academicsApi.reducer,
     [newsApi.reducerPath]: newsApi.reducer,
@@ -31,6 +33,7 @@ export const store = configureStore({
     getDefaultMiddleware()
       .concat(authApi.middleware)
       .concat(cmsApi.middleware)
+      .concat(studentAcademicsApi.middleware)
       .concat(lecturerApi.middleware)
       .concat(academicsApi.middleware)
       .concat(newsApi.middleware)

@@ -30,3 +30,10 @@ export interface OfferingDetail {
   weeks: Week[];
   materials: Material[];
 }
+export interface ClassMember {
+  studentId: string;
+  matricNo: string;
+  firstname: string;
+  surname: string;
+  otherNames: string | null;
+}

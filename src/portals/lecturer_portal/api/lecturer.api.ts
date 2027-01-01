@@ -1,7 +1,7 @@
 import { createApi, fetchBaseQuery, type BaseQueryFn, type FetchArgs, type FetchBaseQueryError } from "@reduxjs/toolkit/query/react";
 import { getSecureItem } from "../../../utils/secureStorage";
 import { logout } from "../../../auth/slice/auth.slice";
-import type { LecturerProfile, Material, OfferingDetail, OfferingSummary } from "../lecturer.types";
+import type { ClassMember, LecturerProfile, Material, OfferingDetail, OfferingSummary } from "../lecturer.types";
 
 interface ApiResponse<T> {
   success: boolean;
@@ -51,6 +51,11 @@ export const lecturerApi = createApi({
       transformResponse: unwrap<OfferingDetail>,
       providesTags: (_r, _e, id) => [{ type: "Offering", id }],
     }),
+    getClassList: b.query<ClassMember[], string>({
+      query: (id) => `/offerings/${id}/students`,
+      transformResponse: unwrap<ClassMember[]>,
+      providesTags: (_r, _e, id) => [{ type: "Offering", id }],
+    }),
     saveOutline: b.mutation<OfferingDetail, { id: string; overview: string; weeks: { topic: string; details: string }[] }>({
       query: ({ id, ...body }) => ({ url: `/offerings/${id}/outline`, method: "PUT", body }),
       transformResponse: unwrap<OfferingDetail>,
@@ -72,6 +77,7 @@ export const {
   useChangePasswordMutation,
   useGetOfferingsQuery,
   useGetOfferingQuery,
+  useGetClassListQuery,
   useSaveOutlineMutation,
   useAddMaterialMutation,
   useDeleteMaterialMutation,

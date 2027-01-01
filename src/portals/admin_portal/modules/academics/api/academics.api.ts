@@ -6,8 +6,10 @@ import type {
   Lecturer,
   Level,
   Offering,
+  Applicant,
   Programme,
   ProgrammeSummary,
+  StudentRow,
   Session,
 } from "../academics.types";
 
@@ -28,7 +30,7 @@ export const academicsApi = createApi({
       return headers;
     },
   }),
-  tagTypes: ["Programmes", "Programme", "Courses", "Sessions", "Offerings", "Lecturers", "Scales"],
+  tagTypes: ["Students", "Programmes", "Programme", "Courses", "Sessions", "Offerings", "Lecturers", "Scales"],
   endpoints: (b) => ({
     getAwards: b.query<string[], void>({ query: () => "/awards", transformResponse: unwrap<string[]> }),
 
@@ -126,6 +128,30 @@ export const academicsApi = createApi({
       invalidatesTags: ["Offerings", "Lecturers"],
     }),
 
+    getApplicants: b.query<Applicant[], void>({
+      query: () => "/applicants",
+      transformResponse: unwrap<Applicant[]>,
+      providesTags: ["Students"],
+    }),
+    getStudents: b.query<StudentRow[], { search?: string; programmeId?: string; status?: string }>({
+      query: (params) => ({ url: "/students", params }),
+      transformResponse: unwrap<StudentRow[]>,
+      providesTags: ["Students"],
+    }),
+    enrolStudent: b.mutation<{ student: StudentRow; password: string }, { admissionId: string; programmeId: string }>({
+      query: (body) => ({ url: "/students", method: "POST", body }),
+      transformResponse: unwrap<{ student: StudentRow; password: string }>,
+      invalidatesTags: ["Students"],
+    }),
+    updateStudent: b.mutation<StudentRow, { id: string } & Body>({
+      query: ({ id, ...body }) => ({ url: `/students/${id}`, method: "PUT", body }),
+      invalidatesTags: ["Students"],
+    }),
+    resetStudentPassword: b.mutation<{ password: string }, string>({
+      query: (id) => ({ url: `/students/${id}/reset-password`, method: "POST" }),
+      transformResponse: unwrap<{ password: string }>,
+    }),
+
     getLecturers: b.query<Lecturer[], void>({
       query: () => "/lecturers",
       transformResponse: unwrap<Lecturer[]>,
@@ -164,6 +190,11 @@ export const {
   useAddOfferingMutation,
   useAssignLecturerMutation,
   useDeleteOfferingMutation,
+  useGetApplicantsQuery,
+  useGetStudentsQuery,
+  useEnrolStudentMutation,
+  useUpdateStudentMutation,
+  useResetStudentPasswordMutation,
   useGetLecturersQuery,
   useSaveLecturerMutation,
   useDeleteLecturerMutation,

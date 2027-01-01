@@ -1,7 +1,7 @@
+import RegistrationView from "../portals/student_portal/modules/academics/view/registration.view";
+import { MyCoursesSwitch, CourseDetailSwitch } from "../general/dashboard_layout/role_switch";
 import RoleGuard from "../general/dashboard_layout/role_guard";
 import LecturerLogin from "../portals/lecturer_portal/components/lecturer_login";
-import MyCoursesView from "../portals/lecturer_portal/view/my_courses.view";
-import CourseEditorView from "../portals/lecturer_portal/view/course_editor.view";
 import AcademicsView from "../portals/admin_portal/modules/academics/view/academics.view";
 import ContentView from "../portals/admin_portal/modules/content/view/content.view";
 import SectionEditor from "../portals/admin_portal/modules/content/components/section_editor";
@@ -168,11 +168,17 @@ export default function appRouter(): RouteObject[] {
               children: [{ path: "academics", element: <AcademicsView /> }],
             },
             {
-              element: <RoleGuard roles={["lecturer"]} />,
-              children: [
-                { path: "my-courses", element: <MyCoursesView /> },
-                { path: "my-courses/:id", element: <CourseEditorView /> },
-              ],
+              // "My courses" is shown to lecturers (their teaching) and students (their studies)
+              path: "my-courses",
+              element: <MyCoursesSwitch />,
+            },
+            {
+              path: "my-courses/:id",
+              element: <CourseDetailSwitch />,
+            },
+            {
+              element: <RoleGuard roles={["student"]} />,
+              children: [{ path: "registration", element: <RegistrationView /> }],
             },
             {
               path: "content",

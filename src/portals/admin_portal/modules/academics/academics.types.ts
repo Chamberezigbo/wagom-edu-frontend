@@ -80,3 +80,24 @@ export interface Offering {
   course: Course;
   lecturer: { id: string; name: string; title: string | null } | null;
 }
+
+export interface Applicant {
+  id: string;
+  firstname: string;
+  surname: string;
+  email: string;
+  phone: string;
+  programmeLevel: string;
+  programmeChoice: string;
+  appliedOn: string;
+  suggestedProgrammeIds: string[];
+}
+export interface StudentRow {
+  id: string;
+  matricNo: string;
+  status: "active" | "suspended" | "graduated" | "withdrawn";
+  admission: { firstname: string; surname: string; otherNames: string | null; email: string; phone: string };
+  programme: { id: string; code: string; name: string };
+  level: { id: string; name: string; order: number };
+  _count: { registrations: number };
+}

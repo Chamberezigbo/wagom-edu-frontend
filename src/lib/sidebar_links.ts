@@ -19,6 +19,8 @@ export interface MenuItem {
 }
 
 export const userMenu: MenuItem[] = [
+  { label: "My Courses", path: "/dashboard/my-courses", icon: BookOpen },
+  { label: "Course Registration", path: "/dashboard/registration", icon: GraduationCap },
   { label: "News", path: "/dashboard/news", icon: Newspaper },
   { label: "Academic Calendar", path: "/dashboard/calendar", icon: Calendar },
 ];
