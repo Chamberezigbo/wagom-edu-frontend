@@ -2,6 +2,7 @@ import AcademicsView from "../portals/admin_portal/modules/academics/view/academ
 import ContentView from "../portals/admin_portal/modules/content/view/content.view";
 import SectionEditor from "../portals/admin_portal/modules/content/components/section_editor";
 import type { RouteObject } from "react-router-dom";
+import { homeLoader } from "./host_redirect";
 import MainLayout from "../general/layout/main_layout";
 // import HomeView from "../landing_page/modules/home/view/home.view";
 import AboutView from "../landing_page/modules/about/view/about.view";
@@ -97,6 +98,7 @@ export default function appRouter(): RouteObject[] {
       children: [
         {
           index: true,
+          loader: homeLoader,
           element: <AdmissionView />,
         },
         {
