@@ -1,3 +1,4 @@
+import AcademicsView from "../portals/admin_portal/modules/academics/view/academics.view";
 import ContentView from "../portals/admin_portal/modules/content/view/content.view";
 import SectionEditor from "../portals/admin_portal/modules/content/components/section_editor";
 import type { RouteObject } from "react-router-dom";
@@ -149,6 +150,10 @@ export default function appRouter(): RouteObject[] {
             {
               path: "overview",
               element: <AdminDashboardView />,
+            },
+            {
+              path: "academics",
+              element: <AcademicsView />,
             },
             {
               path: "content",

@@ -1,9 +1,10 @@
-import { Calendar, File, Newspaper, LayoutTemplate, type LucideIcon } from "lucide-react";
+import { Calendar, File, Newspaper, LayoutTemplate, GraduationCap, type LucideIcon } from "lucide-react";
 import { CiChat1 } from "react-icons/ci";
 import { MdOutlineDashboard } from "react-icons/md";
 
 export const adminMenu = [
   { label: "Dashboard", path: "/dashboard/overview", icon: MdOutlineDashboard },
+  { label: "Academics", path: "/dashboard/academics", icon: GraduationCap },
   { label: "Website Content", path: "/dashboard/content", icon: LayoutTemplate },
   { label: "News", path: "/dashboard/admin-news", icon: Newspaper },
   { label: "Events", path: "/dashboard/events",icon: Calendar },
