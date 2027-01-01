@@ -1,3 +1,4 @@
+import VerifyTranscriptView from "../landing_page/modules/verify/verify_transcript.view";
 import ResultsView from "../portals/student_portal/modules/academics/view/results.view";
 import RegistrationView from "../portals/student_portal/modules/academics/view/registration.view";
 import { MyCoursesSwitch, CourseDetailSwitch } from "../general/dashboard_layout/role_switch";
@@ -131,6 +132,10 @@ export default function appRouter(): RouteObject[] {
         {
           path: "/more",
           element: <MoreView />,
+        },
+        {
+          path: "/verify/:code",
+          element: <VerifyTranscriptView />,
         },
       ],
     },

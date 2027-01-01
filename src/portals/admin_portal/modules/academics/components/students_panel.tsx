@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { toast } from "sonner";
+import { downloadPdf } from "../../../../../utils/download_pdf";
 import { apiErrorMessage } from "../../../../../cms/api/cms.api";
 import {
   useEnrolStudentMutation,
@@ -193,6 +194,9 @@ export default function StudentsPanel() {
                       </p>
                     </div>
                     <GhostButton onClick={() => setEditing(s)}>Level & status</GhostButton>
+                    <GhostButton onClick={() => downloadPdf(`/admin/academics/students/${s.id}/transcript`, "transcript.pdf").catch((e) => toast.error(e.message))}>
+                      Transcript
+                    </GhostButton>
                     <GhostButton
                       onClick={async () => {
                         if (!window.confirm(`Generate a new password for ${s.admission.firstname}? The old one stops working.`)) return;
