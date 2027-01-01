@@ -5,6 +5,8 @@ import { useNavigate, useParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import { useUpdateNewsMutation, useGetNewsQuery } from "../api/news.api";
 import { toast } from "sonner";
+import { NewsExtraFields } from "./news_extra_fields";
+import { useNewsCategories } from "../news_categories";
 
 export default function EditNewsPost() {
   const navigate = useNavigate();
@@ -17,6 +19,8 @@ export default function EditNewsPost() {
     summary: "",
     category: "",
     messageBody: "",
+    imageUrl: "",
+    published: true,
   });
 
   // Load news data when component mounts or news data changes
@@ -29,12 +33,14 @@ export default function EditNewsPost() {
           summary: news.summary,
           category: news.category,
           messageBody: news.body,
+          imageUrl: news.imageUrl ?? "",
+          published: news.published ?? true,
         });
       }
     }
   }, [id, newsResponse]);
 
-  const categories = ["Academics", "Events", "Announcements", "General"];
+  const categories = useNewsCategories(formData.category);
 
   const handleSubmit = async () => {
     if (!id) {
@@ -59,6 +65,8 @@ export default function EditNewsPost() {
         body: formData.messageBody,
         summary: formData.summary,
         category: formData.category,
+        imageUrl: formData.imageUrl,
+        published: formData.published,
       }).unwrap();
 
       toast.success("News updated successfully!");
@@ -76,6 +84,8 @@ export default function EditNewsPost() {
       summary: "",
       category: "",
       messageBody: "",
+      imageUrl: "",
+      published: true,
     });
     navigate("/dashboard/admin-news");
   };
@@ -181,6 +191,12 @@ export default function EditNewsPost() {
               className="w-full px-4 py-3 border border-gray-300 rounded-lg outline-none transition resize-none"
             />
           </div>
+
+          <NewsExtraFields
+            imageUrl={formData.imageUrl}
+            published={formData.published}
+            onChange={(patch) => setFormData({ ...formData, ...patch })}
+          />
 
           {/* Action Buttons */}
           <div className="flex items-center gap-3 pt-4">

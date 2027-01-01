@@ -1,3 +1,5 @@
+import ContentView from "../portals/admin_portal/modules/content/view/content.view";
+import SectionEditor from "../portals/admin_portal/modules/content/components/section_editor";
 import type { RouteObject } from "react-router-dom";
 import MainLayout from "../general/layout/main_layout";
 // import HomeView from "../landing_page/modules/home/view/home.view";
@@ -147,6 +149,14 @@ export default function appRouter(): RouteObject[] {
             {
               path: "overview",
               element: <AdminDashboardView />,
+            },
+            {
+              path: "content",
+              element: <ContentView />,
+            },
+            {
+              path: "content/:key",
+              element: <SectionEditor />,
             },
             {
               path: "testimonies",

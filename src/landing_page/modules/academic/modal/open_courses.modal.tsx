@@ -1,19 +1,13 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import { Download, Clock, Award, BookOpen, X } from "lucide-react";
-import { DepartmentCourseMap } from "../data/department_courses.data";
+import type { CourseItem } from "../../../../cms/types";
 
 interface ModalProps {
-  open: boolean;
-  setOpen: React.Dispatch<React.SetStateAction<boolean>>;
-  deptId: number | null;
+  courses: CourseItem[];
+  title: string;
+  onClose: () => void;
 }
 
-const OpenCoursesModal = ({ setOpen , deptId }: ModalProps) => {
-  if (deptId === null) {
-    return null;
-  }
-
-  const courses = DepartmentCourseMap[deptId] ?? [];
+const OpenCoursesModal = ({ courses, title, onClose }: ModalProps) => {
 
   return (
     <div>
@@ -23,12 +17,12 @@ const OpenCoursesModal = ({ setOpen , deptId }: ModalProps) => {
           {/* HEADER */}
           <div className="flex items-center justify-between border-b border-gray-100 p-5">
             <h2 className="text-2xl font-medium">
-              Available Courses{" "}
+              {title}{" "}
               <span className="text-gray-600"> ({courses.length})</span>
             </h2>
 
             <button
-              onClick={() => setOpen(false)}
+              onClick={onClose}
               className="p-2 hover:bg-gray-100 rounded-full"
             >
               <X className="w-6 h-6" />
@@ -47,7 +41,7 @@ const OpenCoursesModal = ({ setOpen , deptId }: ModalProps) => {
 
             {/* COURSES */}
             <div className="space-y-4">
-              {courses.map((course: any, idx: number) => (
+              {courses.map((course, idx) => (
                 <div
                   key={idx}
                   className="bg-white border border-gray-300 rounded-2xl p-6 hover:shadow-md transition-all"
@@ -60,7 +54,7 @@ const OpenCoursesModal = ({ setOpen , deptId }: ModalProps) => {
                       className={`px-3 py-1 rounded  text-xs font-semibold ${
                         course.level === "Undergraduate"
                           ? "bg-blue-100 border border-[#2785F9] text-[#1C82FF]"
-                          : course.level === "Master's"
+                          : course.level === "Master's" || course.level === "Masters"
                           ? "bg-purple-100 border border-[#730B88] text-[#7D167E]"
                           : course.level === "Certificate"
                           ? "bg-green-100 border border-[#1C9029] text-[#1C9029]"

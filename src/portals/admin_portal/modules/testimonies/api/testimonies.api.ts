@@ -1,5 +1,14 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
-import { getSecureItem } from "../../../../../utils/secureStorage";
+import { getAdminToken } from "../../../../../cms/admin_token";
+import { moreApi } from "../../../../../landing_page/modules/more/api/more.api";
+
+// Admin changes must refresh the public pages that show this data.
+const refreshPublic = {
+  async onQueryStarted(_arg: unknown, { dispatch, queryFulfilled }: { dispatch: (a: unknown) => unknown; queryFulfilled: Promise<unknown> }) {
+    await queryFulfilled.catch(() => undefined);
+    dispatch(moreApi.util.invalidateTags(["Testimonies"]));
+  },
+};
 
 const BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
@@ -28,7 +37,7 @@ export const testimoniesApi = createApi({
   baseQuery: fetchBaseQuery({
     baseUrl: BASE_URL,
     prepareHeaders: (headers) => {
-      const token = getSecureItem("token");
+      const token = getAdminToken();
       if (token) headers.set("authorization", `Bearer ${token}`);
       return headers;
     },
@@ -50,6 +59,7 @@ export const testimoniesApi = createApi({
         method: "DELETE",
       }),
       invalidatesTags: ["Testimonies"],
+      ...refreshPublic,
     }),
 
     approveTestimony: builder.mutation<SingleResponse, string>({
@@ -58,6 +68,7 @@ export const testimoniesApi = createApi({
         method: "POST",
       }),
       invalidatesTags: ["Testimonies"],
+      ...refreshPublic,
     }),
   }),
 });

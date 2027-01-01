@@ -1,7 +1,11 @@
 import { useState } from "react";
 import { Search, SlidersHorizontal, ChevronDown } from "lucide-react";
+import type { AcademicSearchContent } from "../../../../cms/types";
 
 interface AcademicSearchProps {
+  content: AcademicSearchContent;
+  levels: string[];
+  departments: string[];
   searchQuery: string;
   setSearchQuery: (query: string) => void;
   selectedLevel: string;
@@ -10,9 +14,12 @@ interface AcademicSearchProps {
   setSelectedDept: (dept: string) => void;
 }
 
-import { levelOptions, departmentOptions } from "../../../../general/context/SearchOptions";
+
 
 const AcademicSearch = ({
+  content,
+  levels,
+  departments,
   searchQuery,
   setSearchQuery,
   selectedLevel,
@@ -35,7 +42,7 @@ const AcademicSearch = ({
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search courses, programs or keywords..."
+                placeholder={content.searchPlaceholder}
                 className="w-full pl-12 pr-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#D4A34A] focus:border-transparent text-sm"
               />
             </div>
@@ -48,18 +55,18 @@ const AcademicSearch = ({
               >
                 <div className="flex items-center gap-2">
                   <SlidersHorizontal className="w-4 h-4 text-gray-500" />
-                  <span>{selectedLevel}</span>
+                  <span>{selectedLevel || content.allLevelsLabel}</span>
                 </div>
                 <ChevronDown className="w-4 h-4 text-gray-500" />
               </button>
 
               {levelOpen && (
                 <div className="absolute mt-2 bg-white shadow-lg border border-gray-200 rounded-lg w-full sm:w-40 z-20">
-                  {levelOptions.map((item) => (
+                  {[content.allLevelsLabel, ...levels].map((item, i) => (
                     <button
                       key={item}
                       onClick={() => {
-                        setSelectedLevel(item);
+                        setSelectedLevel(i === 0 ? "" : item);
                         setLevelOpen(false);
                       }}
                       className="w-full text-left px-4 py-2 text-sm hover:bg-gray-100 transition"
@@ -77,17 +84,17 @@ const AcademicSearch = ({
                 onClick={() => setDeptOpen((p) => !p)}
                 className="w-full sm:w-48 px-4 py-3 border border-gray-300 rounded-lg flex items-center justify-between text-sm text-gray-700 hover:bg-gray-50 transition"
               >
-                <span>{selectedDept}</span>
+                <span>{selectedDept || content.allDepartmentsLabel}</span>
                 <ChevronDown className="w-4 h-4 text-gray-500" />
               </button>
 
               {deptOpen && (
                 <div className="absolute mt-2 bg-white shadow-lg border border-gray-200 rounded-lg w-full sm:w-48 z-20">
-                  {departmentOptions.map((item) => (
+                  {[content.allDepartmentsLabel, ...departments].map((item, i) => (
                     <button
                       key={item}
                       onClick={() => {
-                        setSelectedDept(item);
+                        setSelectedDept(i === 0 ? "" : item);
                         setDeptOpen(false);
                       }}
                       className="w-full text-left px-4 py-2 text-sm hover:bg-gray-100 transition"

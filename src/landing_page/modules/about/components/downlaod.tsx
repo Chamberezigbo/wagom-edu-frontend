@@ -1,6 +1,8 @@
+import type { DownloadContent } from "../../../../cms/types";
+import { getMediaUrl } from "../../../../utils/media";
 import { FileText, Download as DownloadIcon } from "lucide-react";
 
-const Download = () => {
+const Download = ({ content }: { content: DownloadContent }) => {
   return (
     <div className="bg-[#F6F7F9] py-16 px-4 font-inter">
       <div className="container mx-auto">
@@ -13,28 +15,24 @@ const Download = () => {
           </div>
 
           {/* Heading */}
-          <h2 className="text-2xl font-medium text-gray-900 mb-3 text-center">
-            Download Our Institutional Profile
-          </h2>
+          <h2 className="text-2xl font-medium text-gray-900 mb-3 text-center">{content.heading}</h2>
 
           {/* Description */}
-          <p className="text-lg text-gray-600 mb-6 text-center leading-relaxed">
-            Get detailed information about our programs, faculty, facilities,
-            and student outcomes in our comprehensive institutional profile
-            document.
-          </p>
+          <p className="text-lg text-gray-600 mb-6 text-center leading-relaxed">{content.text}</p>
 
           {/* Download Button */}
-          <div className="flex justify-center mb-4">
-            <button className="bg-[#D4A34A] hover:bg-[#C09340] text-white font-medium py-3 px-6 rounded-lg transition-colors duration-300 flex items-center gap-2">
-              <DownloadIcon className="w-4 h-4" />
-              Download PDF Profile
-            </button>
-          </div>
+          {content.fileUrl && content.buttonLabel && (
+            <div className="flex justify-center mb-4">
+              <a href={getMediaUrl(content.fileUrl)} target="_blank" rel="noopener noreferrer" className="bg-[#D4A34A] hover:bg-[#C09340] text-white font-medium py-3 px-6 rounded-lg transition-colors duration-300 flex items-center gap-2">
+                <DownloadIcon className="w-4 h-4" />
+                {content.buttonLabel}
+              </a>
+            </div>
+          )}
 
           {/* File Info */}
           <div className="text-lg text-[#0B2545] text-center">
-            PDF • 2.4 MB • Updated November 2025
+            {content.note}
           </div>
         </div>
       </div>

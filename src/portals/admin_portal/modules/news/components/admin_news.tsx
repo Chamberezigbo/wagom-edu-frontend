@@ -44,7 +44,7 @@ export default function NewsManagement() {
               News Management
             </h1>
             <p className="text-gray-600">
-              Create and manage news posts for students
+              Create and manage the news shown on the church website
             </p>
           </div>
           <button
@@ -59,7 +59,7 @@ export default function NewsManagement() {
         {/* Published Count */}
         <div className="mb-4">
           <p className="text-sm text-gray-700">
-            Published News ({newsItems.length})
+            All News ({newsItems.length})
           </p>
         </div>
 
@@ -122,9 +122,16 @@ export default function NewsManagement() {
                   <h3 className="text-lg font-semibold text-gray-900">
                     {news.title}
                   </h3>
-                  <span className="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-xs font-medium">
-                    {news.category}
-                  </span>
+                  {news.category && (
+                    <span className="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-xs font-medium">
+                      {news.category}
+                    </span>
+                  )}
+                  {news.published === false && (
+                    <span className="bg-gray-200 text-gray-700 px-3 py-1 rounded-full text-xs font-medium">
+                      Draft
+                    </span>
+                  )}
                 </div>
                 <div className="flex items-center">
                   <button
