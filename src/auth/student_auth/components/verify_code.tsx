@@ -1,3 +1,4 @@
+import HomeLink from "../../../general/components/home_link";
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
@@ -42,7 +43,7 @@ const StudentVerifyCode = () => {
   return (
     <div className="min-h-screen bg-linear-to-br from-gray-50 to-gray-100 flex items-center justify-center p-4">
       <h1 className="absolute top-15 left-1/2 transform -translate-x-1/2 text-[#0A2240] text-2xl font-semibold font-inter">
-        <Link to="/">Return to Home</Link>
+        <HomeLink />
       </h1>
 
       <div className="bg-white rounded-2xl shadow-xl p-8 w-full max-w-md">
